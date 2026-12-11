@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Kolory robocze – do podmiany na paletę marki ULTIMA. */
+:root {
+  --background: #0f1115;
+  --surface: #1a1d24;
+  --surface-2: #232733;
+  --foreground: #f2f3f5;
+  --muted: #9aa0ab;
+  --accent: #d7ff3a;
+  --accent-ink: #111;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
