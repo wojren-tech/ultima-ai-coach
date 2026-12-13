@@ -6,21 +6,25 @@ export default function Home() {
   return (
     <div className="space-y-8 pt-4">
       <section className="space-y-3">
-        <h1 className="text-3xl font-bold leading-tight">Jedno ćwiczenie na dziś</h1>
+        <h1 className="font-display text-5xl font-bold leading-none">
+          <span className="outline-word">Jedno</span> <span className="text-accent">ćwiczenie</span>
+          <br />
+          na dziś
+        </h1>
         <p className="text-muted">
           Wybierz cel i czas. Zobacz krótki pokaz, spróbuj na korcie i porównaj swoje próby. Bez konta, za darmo.
         </p>
         <Link
           href="/dobor"
-          className="block rounded-2xl bg-accent px-5 py-4 text-center text-lg font-semibold text-accent-ink"
+          className="block cta px-5 py-4 text-lg"
         >
-          Dobierz ćwiczenie
+          Dobierz ćwiczenie →
         </Link>
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-muted">Misja od trenera</h2>
-        <Link href={`/k/${featured.code}?src=start`} className="block rounded-2xl bg-surface p-5">
+        <h2 className="eyebrow">Misja od trenera</h2>
+        <Link href={`/k/${featured.code}?src=start`} className="block panel p-5">
           <div className="text-xs text-muted">{TOPIC_LABELS[featured.topic]}</div>
           <div className="mt-1 text-xl font-semibold">{featured.title}</div>
           <div className="mt-1 text-sm text-muted">

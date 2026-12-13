@@ -28,7 +28,7 @@ export default function PostepPage() {
       {[...byCard.entries()].map(([code, list]) => {
         const card = getCard(code);
         return (
-          <Link key={code} href={`/k/${code}`} className="block rounded-2xl bg-surface p-5">
+          <Link key={code} href={`/k/${code}`} className="block panel p-5">
             <div className="font-semibold">{card?.title ?? code}</div>
             <div className="mt-1 text-lg">
               {list.map((a) => a.score).join(" → ")}
@@ -43,7 +43,7 @@ export default function PostepPage() {
           onClick={() => {
             clearAttempts();
           }}
-          className="w-full rounded-xl bg-surface-2 px-4 py-3 text-sm"
+          className="w-full panel px-4 py-3 text-sm"
         >
           Usuń wszystkie zapisy z tego telefonu
         </button>

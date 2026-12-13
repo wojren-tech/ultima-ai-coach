@@ -1,28 +1,76 @@
 @import "tailwindcss";
 
-/* Kolory robocze – do podmiany na paletę marki ULTIMA. */
+/* Identyfikacja ULTIMA (ULTIMA-DESIGN.md): żółty #E5D100 jako jedyny akcent, ink #1A1A1A, biel, szarości tylko dla tekstu pomocniczego. Kwadratowe rogi, bez gradientów i cieni. */
 :root {
-  --background: #0f1115;
-  --surface: #1a1d24;
-  --surface-2: #232733;
-  --foreground: #f2f3f5;
-  --muted: #9aa0ab;
-  --accent: #d7ff3a;
-  --accent-ink: #111;
+  --primary: #e5d100;
+  --on-primary: #1a1a1a;
+  --ink: #1a1a1a;
+  --canvas: #ffffff;
+  --ink-muted: #444444;
+  --ink-subtle: #888888;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --font-sans: var(--font-geist-sans);
+  --color-background: var(--ink);
+  --color-foreground: var(--canvas);
+  --color-accent: var(--primary);
+  --color-accent-ink: var(--on-primary);
+  --color-line: var(--ink-muted);
+  --color-muted: var(--ink-subtle);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-oswald);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-oswald);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Eyebrow: krótka linia + małe żółte wersaliki Oswald */
+.eyebrow {
+  font-family: var(--font-oswald);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+}
+.eyebrow::before {
+  content: "— ";
+}
+
+/* Przycisk CTA: kwadratowy żółty blok, Oswald wersaliki */
+.cta {
+  display: block;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-oswald);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.panel {
+  border: 1px solid var(--ink-muted);
+}
+
+/* Słowo konturowe w parze z pełnym (podpis marki) */
+.outline-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--canvas);
 }

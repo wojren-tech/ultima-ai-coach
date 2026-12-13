@@ -38,8 +38,8 @@ export function CardRunner({ card }: { card: Card }) {
   if (saved && feedback) {
     const step = nextStep(card, feedback);
     return (
-      <section className="space-y-4 rounded-2xl border border-accent bg-surface p-5">
-        <div className="text-xs uppercase tracking-wider text-accent">ACE</div>
+      <section className="space-y-4 panel border-accent p-5">
+        <div className="eyebrow">ACE</div>
         <p className="text-lg">
           {previous
             ? `${previous.score} → ${saved.score} ${card.target.label}. `
@@ -48,9 +48,9 @@ export function CardRunner({ card }: { card: Card }) {
         </p>
         <Link
           href={`/k/${step.card.code}`}
-          className="block rounded-xl bg-accent px-4 py-3 text-center font-semibold text-accent-ink"
+          className="cta px-4 py-3"
         >
-          {step.action === "powtorz" ? "Powtórz tę misję" : `Przejdź: ${step.card.title}`}
+          {step.action === "powtorz" ? "Powtórz tę misję →" : `Dalej: ${step.card.title} →`}
         </Link>
         <Link href="/postep" className="block text-center text-sm text-muted underline">
           Zobacz moje próby
@@ -60,9 +60,9 @@ export function CardRunner({ card }: { card: Card }) {
   }
 
   return (
-    <section className="space-y-4 rounded-2xl bg-surface p-5">
+    <section className="space-y-4 panel p-5">
       <div>
-        <div className="text-xs uppercase tracking-wider text-accent">Twój cel</div>
+        <div className="eyebrow">Twój cel</div>
         <p className="mt-1 text-lg font-semibold">
           {card.target.success} {card.target.label}
         </p>
@@ -79,7 +79,7 @@ export function CardRunner({ card }: { card: Card }) {
           type="button"
           aria-label="Mniej"
           onClick={() => setScore((s) => Math.max(0, s - 1))}
-          className="h-12 w-12 rounded-xl bg-surface-2 text-2xl"
+          className="h-12 w-12 panel text-2xl"
         >
           −
         </button>
@@ -90,7 +90,7 @@ export function CardRunner({ card }: { card: Card }) {
           type="button"
           aria-label="Więcej"
           onClick={() => setScore((s) => Math.min(outOf, s + 1))}
-          className="h-12 w-12 rounded-xl bg-surface-2 text-2xl"
+          className="h-12 w-12 panel text-2xl"
         >
           +
         </button>
@@ -110,7 +110,7 @@ export function CardRunner({ card }: { card: Card }) {
             key={fb}
             type="button"
             onClick={() => save(fb)}
-            className="rounded-xl bg-surface-2 px-2 py-3 text-sm font-semibold"
+            className=" panel px-2 py-3 text-sm font-semibold"
           >
             {label}
           </button>

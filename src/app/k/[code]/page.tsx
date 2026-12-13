@@ -30,16 +30,16 @@ export default async function CardPage(props: PageProps<"/k/[code]">) {
   return (
     <article className="space-y-6 pt-2">
       <div>
-        <div className="text-xs uppercase tracking-wider text-muted">{TOPIC_LABELS[card.topic]}</div>
+        <div className="eyebrow">{TOPIC_LABELS[card.topic]}</div>
         <h1 className="mt-1 text-3xl font-bold">{card.title}</h1>
         <div className="mt-1 text-sm text-muted">
           {card.minutes} min • {card.needsCourt ? "Kort" : "Bez kortu"} • {partnerLabel}
         </div>
       </div>
 
-      <div className="flex aspect-[9/12] items-center justify-center rounded-2xl bg-surface-2 text-center text-sm text-muted">
+      <div className="flex aspect-[9/12] items-center justify-center panel text-center text-sm text-muted">
         {card.video?.src ? (
-          <video src={card.video.src} controls playsInline muted className="h-full w-full rounded-2xl object-cover" />
+          <video src={card.video.src} controls playsInline muted className="h-full w-full object-cover" />
         ) : (
           <div className="px-6">
             <div className="text-4xl">▶</div>
@@ -49,8 +49,8 @@ export default async function CardPage(props: PageProps<"/k/[code]">) {
         )}
       </div>
 
-      <section className="rounded-2xl bg-surface p-5">
-        <div className="text-xs uppercase tracking-wider text-accent">Wskazówka trenera</div>
+      <section className=" panel p-5">
+        <div className="eyebrow">Wskazówka trenera</div>
         <Suspense fallback={<p className="mt-1 text-lg">{card.cue}</p>}>
           <Cue cue={card.cue} cueKids={card.cueKids} />
         </Suspense>
@@ -58,7 +58,7 @@ export default async function CardPage(props: PageProps<"/k/[code]">) {
 
       <ol className="space-y-3">
         {card.steps.map((s, i) => (
-          <li key={i} className="rounded-2xl bg-surface p-5">
+          <li key={i} className=" panel p-5">
             <div className="text-xs font-semibold text-muted">{s.minutes} MIN</div>
             <div className="mt-1 font-semibold">{s.title}</div>
             <p className="mt-1 text-sm text-muted">{s.text}</p>
@@ -66,7 +66,7 @@ export default async function CardPage(props: PageProps<"/k/[code]">) {
         ))}
       </ol>
 
-      <section className="rounded-2xl bg-surface p-5 text-sm">
+      <section className=" panel p-5 text-sm">
         <div className="font-semibold">Przed startem</div>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           {card.warmupRequired && <li>Zrób rozgrzewkę przed tym zadaniem.</li>}

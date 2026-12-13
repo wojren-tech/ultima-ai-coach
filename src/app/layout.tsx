@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Inter, Oswald } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext"] });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
+const oswald = Oswald({ variable: "--font-oswald", subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: "ULTIMA AI Coach",
@@ -11,20 +12,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f1115",
+  themeColor: "#1a1a1a",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pl" className={`${geistSans.variable} h-full antialiased`}>
+    <html lang="pl" className={`${inter.variable} ${oswald.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <header className="flex items-center justify-between px-5 py-4">
-          <Link href="/" className="text-sm font-bold tracking-[0.2em]">
+          <Link href="/" className="font-display text-lg font-bold uppercase tracking-[0.15em]">
             ULTIMA <span className="text-accent">AI COACH</span>
           </Link>
-          <Link href="/postep" className="text-sm text-muted underline-offset-4 hover:underline">
+          <Link href="/postep" className="font-display text-sm uppercase text-foreground underline-offset-4 hover:underline">
             Moje próby
           </Link>
         </header>

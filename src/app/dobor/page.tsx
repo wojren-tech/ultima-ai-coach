@@ -95,24 +95,24 @@ export default function DoborPage() {
       <button
         type="button"
         onClick={() => setResult(selectByRules(input))}
-        className="w-full rounded-2xl bg-accent px-5 py-4 text-lg font-semibold text-accent-ink"
+        className="cta w-full px-5 py-4 text-lg"
       >
-        Pokaż ćwiczenie
+        Pokaż ćwiczenie →
       </button>
 
       {result?.kind === "card" && (
         <Link
           href={`/k/${result.card.code}?styl=${input.audience}`}
-          className="block rounded-2xl border border-accent bg-surface p-5"
+          className="block panel border-accent p-5"
         >
-          <div className="text-xs uppercase tracking-wider text-accent">ACE proponuje</div>
+          <div className="eyebrow">ACE proponuje</div>
           <div className="mt-1 text-xl font-semibold">{result.card.title}</div>
           <div className="mt-1 text-sm text-muted">{result.reason}</div>
-          <div className="mt-3 text-sm font-semibold">Otwórz kartę →</div>
+          <div className="mt-3 text-sm font-semibold"><span className="font-display uppercase text-accent">Otwórz kartę →</span></div>
         </Link>
       )}
       {result?.kind === "none" && (
-        <div role="status" className="rounded-2xl bg-surface p-5 text-sm">
+        <div role="status" className=" panel p-5 text-sm">
           Brak ćwiczenia dla tych warunków. {result.hint}
         </div>
       )}

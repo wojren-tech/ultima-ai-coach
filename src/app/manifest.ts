@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Ćwiczenia badmintonowe na najbliższy trening.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0f1115",
-    theme_color: "#0f1115",
+    background_color: "#1a1a1a",
+    theme_color: "#1a1a1a",
     lang: "pl",
     icons: [{ src: "/favicon.ico", sizes: "any", type: "image/x-icon" }],
   };

@@ -23,8 +23,8 @@ export function Choice<T extends string | number | boolean>({
               type="button"
               aria-pressed={active}
               onClick={() => onChange(o.value)}
-              className={`rounded-xl px-4 py-3 text-sm ${
-                active ? "bg-accent font-semibold text-accent-ink" : "bg-surface text-foreground"
+              className={` px-4 py-3 text-sm ${
+                active ? "bg-accent font-semibold text-accent-ink" : "panel text-foreground"
               }`}
             >
               {o.label}
