@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Choice } from "@/components/Choice";
-import { TOPIC_LABELS } from "@/lib/cards";
+import { getCard, TOPIC_LABELS } from "@/lib/cards";
 import { selectByRules, type SelectionResult } from "@/lib/select";
 import type { Audience, Level, Minutes, SelectionInput, Topic } from "@/lib/types";
 
@@ -18,6 +18,29 @@ export default function DoborPage() {
     audience: "13-17",
   });
   const [result, setResult] = useState<SelectionResult | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  async function choose() {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/dobor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const data = await res.json();
+      const card = data.kind === "card" ? getCard(data.code) : undefined;
+      if (data.kind === "card" && card) setResult({ kind: "card", card, reason: data.reason, source: data.source });
+      else if (data.kind === "none") setResult({ kind: "none", hint: data.hint });
+      else setResult(selectByRules(input));
+    } catch {
+      // Brak sieci na hali: dobór regułami na telefonie.
+      setResult(selectByRules(input));
+    } finally {
+      setLoading(false);
+    }
+  }
   const set = <K extends keyof SelectionInput>(k: K, v: SelectionInput[K]) => {
     setInput((s) => ({ ...s, [k]: v }));
     setResult(null);
@@ -94,10 +117,11 @@ export default function DoborPage() {
 
       <button
         type="button"
-        onClick={() => setResult(selectByRules(input))}
-        className="cta w-full px-5 py-4 text-lg"
+        onClick={choose}
+        disabled={loading}
+        className="cta w-full px-5 py-4 text-lg disabled:opacity-60"
       >
-        Pokaż ćwiczenie →
+        {loading ? "ACE dobiera…" : "Pokaż ćwiczenie →"}
       </button>
 
       {result?.kind === "card" && (

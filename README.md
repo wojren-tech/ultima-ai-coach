@@ -10,7 +10,14 @@ Gracz otwiera link lub QR, wybiera cel i warunki, dostaje jedną kartę ćwiczen
 - `/k/[kod]` – karta ćwiczenia (pokaz wideo, wskazówka, kroki, bezpieczeństwo, wynik, „Za łatwe / W sam raz / Za trudne”)
 - `/postep` – porównanie prób zapisanych tylko na urządzeniu, z usuwaniem
 
-Dobór działa na regułach (`src/lib/select.ts`). Warstwa AI (Claude, wybór tylko spośród zatwierdzonych kart) dojdzie w kolejnym kroku, a reguły zostaną jako zapas.
+## Dobór ćwiczeń (ACE)
+
+1. Reguły (`src/lib/select.ts`) odsiewają karty niepasujące poziomem, czasem, kortem, siatką, partnerem i grupą wiekową.
+2. Jeśli pasuje więcej niż jedna karta, Claude (`src/lib/claude.ts`) wybiera jeden kod z tej listy (structured output, enum kodów).
+3. `src/lib/ai-select.ts` przyjmuje tylko kod z listy; błąd, odmowa, timeout lub brak klucza → reguły. Uzasadnienie dla gracza powstaje z szablonu.
+4. Bez sieci formularz dobiera regułami na telefonie.
+
+Zmienne środowiskowe: patrz `.env.example`. `SELECTION_MODE=rules` wyłącza AI dla całej usługi.
 
 ## Treść
 

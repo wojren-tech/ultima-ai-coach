@@ -2,7 +2,7 @@ import { CARDS } from "./cards";
 import type { Card, Feedback, SelectionInput } from "./types";
 
 export type SelectionResult =
-  | { kind: "card"; card: Card; reason: string }
+  | { kind: "card"; card: Card; reason: string; source?: "rules" | "ai" }
   | { kind: "none"; hint: string };
 
 /** Czy karta jest wykonalna w podanych warunkach (twarde reguły, bez AI). */
@@ -17,13 +17,10 @@ export function fits(card: Card, input: SelectionInput): boolean {
   return true;
 }
 
-/**
- * Dobór regułami: najpierw karty na poziomie gracza, potem najbliższe niższe.
- * Ten sam mechanizm jest zapasem, gdy model AI zawiedzie.
- */
-export function selectByRules(input: SelectionInput, cards: Card[] = CARDS): SelectionResult {
+/** Karty dopuszczone regułami, w kolejności preferencji. Tylko z tej listy może wybierać AI. */
+export function candidatesFor(input: SelectionInput, cards: Card[] = CARDS): Card[] {
   // Uproszczone warianty (variantOf) proponujemy dopiero, gdy karta główna nie pasuje.
-  const candidates = cards
+  return cards
     .filter((c) => fits(c, input))
     .filter((c) => c.level <= input.level)
     .sort(
@@ -32,15 +29,21 @@ export function selectByRules(input: SelectionInput, cards: Card[] = CARDS): Sel
         Number(Boolean(a.variantOf)) - Number(Boolean(b.variantOf)) ||
         b.minutes - a.minutes,
     );
+}
 
-  const card = candidates[0];
+/**
+ * Dobór regułami: najpierw karty na poziomie gracza, potem najbliższe niższe.
+ * Ten sam mechanizm jest zapasem, gdy model AI zawiedzie.
+ */
+export function selectByRules(input: SelectionInput, cards: Card[] = CARDS): SelectionResult {
+  const card = candidatesFor(input, cards)[0];
   if (card) {
-    return { kind: "card", card, reason: reasonFor(card, input) };
+    return { kind: "card", card, reason: reasonFor(card, input), source: "rules" };
   }
   return { kind: "none", hint: hintFor(input, cards) };
 }
 
-function reasonFor(card: Card, input: SelectionInput): string {
+export function reasonFor(card: Card, input: SelectionInput): string {
   const parts = [`Pasuje do ${input.minutes} minut`];
   if (card.partner === "brak" || (card.partner === "opcjonalnie" && !input.hasPartner)) parts.push("możesz ćwiczyć sam");
   if (card.partner === "wymagany") parts.push("ćwiczysz z partnerem");
